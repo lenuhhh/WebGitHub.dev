@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Git & GitHub — Полный гайд</title>
+<link rel="stylesheet" href="/styles.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- LANG SWITCHER -->
+<div class="lang-bar">
+  <span class="lang-label">🌐</span>
+  <button class="lang-btn active" onclick="setLang('ru')">RU</button>
+  <button class="lang-btn" onclick="setLang('ua')">UA</button>
+  <button class="lang-btn" onclick="setLang('en')">EN</button>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     РУССКИЙ
+═══════════════════════════════════════════ -->
+<div class="lang-content active" id="lang-ru">
+
+<section class="hero">
+  <div class="hero-grid container">
+    <div>
+      <div class="hero-eyebrow">Документация · Git &amp; GitHub · Vercel</div>
+      <h1 class="hero-title">Полный гайд<br/><em>для новичка</em></h1>
+      <p class="hero-desc">Пошаговые инструкции: от первого <code>git init</code> до автоматического деплоя на Vercel. Каждая команда объяснена простыми словами.</p>
+    </div>
+    <div class="hero-badge"><div class="hero-badge-num">6</div><div class="hero-badge-label">разделов</div></div>
+  </div>
+</section>
+
+<nav class="toc-strip">
+  <a class="toc-link" href="#ru-s1"><span class="toc-num">1</span> Первый пуш</a>
+  <a class="toc-link" href="#ru-s2"><span class="toc-num">2</span> Изменения</a>
+  <a class="toc-link" href="#ru-s3"><span class="toc-num">3</span> Уже подключён</a>
+  <a class="toc-link" href="#ru-s4"><span class="toc-num">4</span> Ветки</a>
+  <a class="toc-link" href="#ru-s5"><span class="toc-num">5</span> Vercel</a>
+  <a class="toc-link" href="#ru-s6"><span class="toc-num">6</span> Шпаргалка</a>
+</nav>
+
+<div class="container">
+
+  <section class="section" id="ru-s1">
+    <div class="sec-head">
+      <div class="sec-num">01</div>
+      <div>
+        <div class="sec-label">Начало работы</div>
+        <h2 class="sec-title">Первоначальная инициализация проекта на GitHub</h2>
+        <p class="sec-desc">Ты написал код локально. Теперь нужно создать репозиторий на GitHub и отправить туда файлы — это делается один раз.</p>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step-card"><div class="step-n">1</div><div class="step-body"><div class="step-title">Создай репозиторий на GitHub</div><div class="step-desc">Зайди на <a href="https://github.com" target="_blank">github.com</a> → кнопка <strong>"New"</strong> → заполни название (например: <code>marketing-ultimate</code>). Выбери Public или Private. ❌ <strong>НЕ ставь галочку "Add README"</strong> — файлы уже есть локально, это создаст конфликт. Нажми "Create repository" и скопируй URL репозитория.</div></div></div>
+      <div class="step-card"><div class="step-n">2</div><div class="step-body"><div class="step-title">Открой терминал в VS Code</div><div class="step-desc">Нажми <code>Ctrl + ~</code> (тильда) или зайди в меню <code>View → Terminal</code>. Убедись, что ты в папке проекта. Если нет — напиши <code>cd путь/к/проекту</code></div></div></div>
+      <div class="step-card"><div class="step-n">3</div><div class="step-body"><div class="step-title">Выполни 6 команд по порядку</div><div class="step-desc">Каждая команда делает одно конкретное действие. Вводи строго по порядку — см. блок кода ниже.</div></div></div>
+    </div>
+    <div class="codebox">
+      <div class="codebox-bar"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><span class="codebox-title">Терминал VS Code — первый пуш</span></div>
+      <pre><span class="cm"># ШАГ 1 — Инициализируем git в папке проекта</span>
+<span class="cm"># Создаёт скрытую папку .git — git начнёт отслеживать файлы</span>
+<span class="kw">git</span> init
+
+<span class="cm"># ШАГ 2 — Добавляем ВСЕ файлы в "очередь на отправку"</span>
+<span class="cm"># Точка (.) означает "все файлы в текущей папке"</span>
+<span class="kw">git</span> add <span class="nm">.</span>
+
+<span class="cm"># ШАГ 3 — Делаем снимок (коммит) с описанием</span>
+<span class="kw">git</span> commit <span class="nm">-m</span> <span class="st">"feat: initial commit"</span>
+
+<span class="cm"># ШАГ 4 — Переименовываем ветку в "main" (стандарт GitHub)</span>
+<span class="kw">git</span> branch <span class="nm">-M</span> main
+
+<span class="cm"># ШАГ 5 — Говорим git КУДА отправлять файлы</span>
+<span class="kw">git</span> remote add origin https://github.com/юзер/репо.git
+
+<span class="cm"># ШАГ 6 — Отправляем на GitHub!</span>
+<span class="kw">git</span> push <span class="nm">-u</span> origin main</pre>
+    </div>
+    <div class="tip"><div class="tip-icon">✅</div><div class="tip-body"><div class="tip-label">Готово!</div><div class="tip-text">Обнови страницу на GitHub — появятся все твои файлы. Флаг <code>-u</code> запомнил адрес, в следующий раз просто <code>git push</code>.</div></div></div>
+  </section>
+
+  <section class="section" id="ru-s2">
+    <div class="sec-head">
+      <div class="sec-num">02</div>
+      <div>
+        <div class="sec-label">Ежедневная работа</div>
+        <h2 class="sec-title">Внесение изменений и пуш на GitHub</h2>
+        <p class="sec-desc">Это твой главный рабочий цикл. Повторяешь каждый раз когда что-то меняешь в коде.</p>
+      </div>
+    </div>
+    <div class="cycle">
+      <div class="cycle-item"><div class="cycle-dot">✏️</div><div class="cycle-label">Изменил код</div></div>
+      <div class="cycle-arrow">→</div>
+      <div class="cycle-item"><div class="cycle-dot">📋</div><div class="cycle-label">git add</div></div>
+      <div class="cycle-arrow">→</div>
+      <div class="cycle-item"><div class="cycle-dot">📸</div><div class="cycle-label">git commit</div></div>
+      <div class="cycle-arrow">→</div>
+      <div class="cycle-item"><div class="cycle-dot">🚀</div><div class="cycle-label">git push</div></div>
+      <div class="cycle-arrow">→</div>
+      <div class="cycle-item"><div class="cycle-dot">✅</div><div class="cycle-label">GitHub</div></div>
+    </div>
+    <div class="codebox">
+      <div class="codebox-bar"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><span class="codebox-title">Стандартный цикл: изменил → запушил</span></div>
+      <pre><span class="cm"># Смотри что изменилось</span>
+<span class="kw">git</span> status
+
+<span class="kw">git</span> add <span class="nm">.</span>                       <span class="cm"># все изменённые файлы</span>
+<span class="kw">git</span> add src/styles/layout.css  <span class="cm"># или конкретный файл</span>
+
+<span class="kw">git</span> commit <span class="nm">-m</span> <span class="st">"fix: исправлено мобильное меню"</span>
+
+<span class="kw">git</span> push</pre>
+    </div>
+    <div class="table-wrap"><table>
+      <tr><th>Префикс</th><th>Когда использовать</th><th>Пример</th></tr>
+      <tr><td><code>feat:</code></td><td>Добавил новое</td><td><code>feat: тёмная тема</code></td></tr>
+      <tr><td><code>fix:</code></td><td>Исправил баг</td><td><code>fix: меню на iOS</code></td></tr>
+      <tr><td><code>style:</code></td><td>Изменил CSS</td><td><code>style: цвета шапки</code></td></tr>
+      <tr><td><code>refactor:</code></td><td>Переписал код</td><td><code>refactor: компоненты</code></td></tr>
+      <tr><td><code>docs:</code></td><td>Документация</td><td><code>docs: README</code></td></tr>
+      <tr><td><code>chore:</code></td><td>Зависимости</td><td><code>chore: vite 5.0</code></td></tr>
+    </table></div>
+    <div class="tip"><div class="tip-icon">💡</div><div class="tip-body"><div class="tip-label">Совет</div><div class="tip-text">Коммить часто — после каждого законченного изменения. Это твоя история, ты всегда сможешь откатиться к любому моменту.</div></div></div>
+  </section>
+
+  <section class="section" id="ru-s3">
+    <div class="sec-head">
+      <div class="sec-num">03</div>
+      <div>
+        <div class="sec-label">Продолжение работы</div>
+        <h2 class="sec-title">Репозиторий уже подключён</h2>
+        <p class="sec-desc">Если ты уже делал <code>git remote add origin...</code> раньше — используй укороченный цикл.</p>
+      </div>
+    </div>
+    <div class="codebox">
+      <div class="codebox-bar"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><span class="codebox-title">Когда репо уже на GitHub</span></div>
+      <pre><span class="cm"># Проверь что remote настроен</span>
+<span class="kw">git</span> remote <span class="nm">-v</span>
+
+<span class="cm"># ВСЕГДА начинай день с этого!</span>
+<span class="kw">git</span> pull
+
+<span class="cm"># Обычный цикл</span>
+<span class="kw">git</span> add <span class="nm">.</span>
+<span class="kw">git</span> commit <span class="nm">-m</span> <span class="st">"fix: описание"</span>
+<span class="kw">git</span> push</pre>
+    </div>
+    <div class="tip warn"><div class="tip-icon">⚠️</div><div class="tip-body"><div class="tip-label">Важно</div><div class="tip-text">Всегда делай <code>git pull</code> перед началом работы. Если пропустить — при <code>git push</code> могут появиться конфликты.</div></div></div>
+  </section>
+
+  <section class="section" id="ru-s4">
+    <div class="sec-head">
+      <div class="sec-num">04</div>
+      <div>
+        <div class="sec-label">Продвинутый уровень</div>
+        <h2 class="sec-title">Работа с ветками — полный гайд</h2>
+        <p class="sec-desc">Ветки — параллельные версии кода. Работаешь над фичей в своей ветке, не ломая рабочий проект.</p>
+      </div>
+    </div>
+    <div class="branch-diagram">
+<span class="mb">main</span>   <span class="dim">●──────────────────────────────●</span>  <span class="mb">production</span>
+        <span class="dim">│                         ↑ merge</span>
+<span class="db">develop</span> <span class="dim">●──────────●──────────●</span>      <span class="db">разработка</span>
+               <span class="dim">│        ↑ merge</span>
+<span class="fb">feature/nav</span>   <span class="dim">●────────●</span>             <span class="fb">новая фича</span>
+        <span class="xb">fix/bug</span> <span class="dim">●────●</span>                    <span class="xb">исправление</span>
+    </div>
+    <div class="codebox">
+      <div class="codebox-bar"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><span class="codebox-title">Полный цикл работы с веткой</span></div>
+      <pre><span class="cm"># Обнови main и создай ветку</span>
+<span class="kw">git</span> checkout main
+<span class="kw">git</span> pull
+<span class="kw">git</span> checkout <span class="nm">-b</span> feature/mobile-menu
+
+<span class="cm"># Работай, затем коммить</span>
+<span class="kw">git</span> add <span class="nm">.</span>
+<span class="kw">git</span> commit <span class="nm">-m</span> <span class="st">"feat: мобильное меню"</span>
+<span class="kw">git</span> push <span class="nm">-u</span> origin feature/mobile-menu
+
+<span class="cm"># Слей в main</span>
+<span class="kw">git</span> checkout main
+<span class="kw">git</span> merge feature/mobile-menu
+<span class="kw">git</span> push
+
+<span class="cm"># Удали ветку после мерджа</span>
+<span class="kw">git</span> branch <span class="nm">-d</span> feature/mobile-menu
+<span class="kw">git</span> push origin <span class="nm">--delete</span> feature/mobile-menu</pre>
+    </div>
+  </section>
+
+  <section class="section" id="ru-s5">
+    <div class="sec-head">
+      <div class="sec-num">05</div>
+      <div>
+        <div class="sec-label">Деплой</div>
+        <h2 class="sec-title">Подключение к Vercel</h2>
+        <p class="sec-desc">Vercel автоматически деплоит сайт при каждом пуше в main.</p>
+      </div>
+    </div>
+    <div class="vercel-steps">
+      <div class="v-step"><div class="v-step-num">1</div><div class="v-step-title">Зайди на Vercel</div><div class="v-step-desc"><a href="https://vercel.com" target="_blank">vercel.com</a> → "Add New Project"</div></div>
+      <div class="v-step"><div class="v-step-num">2</div><div class="v-step-title">Импортируй репо</div><div class="v-step-desc">"Import Git Repository" → выбери свой репозиторий</div></div>
+      <div class="v-step"><div class="v-step-num">3</div><div class="v-step-title">Настрой сборку</div><div class="v-step-desc">Framework: <strong>Vite</strong><br/>Build: <code>node node_modules/vite/bin/vite.js build</code><br/>Output: <code>dist</code></div></div>
+      <div class="v-step"><div class="v-step-num">4</div><div class="v-step-title">Deploy!</div><div class="v-step-desc">Через ~1 мин сайт будет доступен по ссылке</div></div>
+    </div>
+    <div class="codebox">
+      <div class="codebox-bar"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><span class="codebox-title">Деплой = просто git push</span></div>
+      <pre><span class="kw">git</span> add <span class="nm">.</span>
+<span class="kw">git</span> commit <span class="nm">-m</span> <span class="st">"fix: исправлен баг"</span>
+<span class="kw">git</span> push
+<span class="cm"># ↑ Vercel сам начнёт деплой ✅</span></pre>
+    </div>
+  </section>
+
+  <section class="section" id="ru-s6">
+    <div class="sec-head">
+      <div class="sec-num">06</div>
+      <div>
+        <div class="sec-label">Быстрый доступ</div>
+        <h2 class="sec-title">Шпаргалка всех команд</h2>
+      </div>
+    </div>
+    <div class="cheat-grid">
+      <div class="cheat-card"><div class="cheat-head">📦 Базовые</div><div class="cheat-list">
+        <div class="cheat-row"><span class="cheat-cmd">git status</span><span class="cheat-desc">Что изменилось</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">git add .</span><span class="cheat-desc">Добавить всё</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">git commit -m</span><span class="cheat-desc">Сохранить снимок</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">git push</span><span class="cheat-desc">Отправить на GitHub</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">git pull</span><span class="cheat-desc">Получить с GitHub</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">git log --oneline</span><span class="cheat-desc">История коммитов</span></div>
+      </div></div>
+      <div class="cheat-card"><div class="cheat-head">🌿 Ветки</div><div class="cheat-list">
+        <div class="cheat-row"><span class="cheat-cmd">git branch</span><span class="cheat-desc">Список веток</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">git checkout -b</span><span class="cheat-desc">Создать и переключиться</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">git checkout</span><span class="cheat-desc">Переключиться</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">git merge</span><span class="cheat-desc">Слить ветку</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">git branch -d</span><span class="cheat-desc">Удалить локально</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">git rebase main</span><span class="cheat-desc">Обновить от main</span></div>
+      </div></div>
+      <div class="cheat-card"><div class="cheat-head">↩️ Отмена</div><div class="cheat-list">
+        <div class="cheat-row"><span class="cheat-cmd">git restore файл</span><span class="cheat-desc">Отменить (до add)</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">git restore --staged</span><span class="cheat-desc">Убрать из очереди</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">git revert HEAD</span><span class="cheat-desc">Отменить коммит</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">git stash</span><span class="cheat-desc">Спрятать изменения</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">git stash pop</span><span class="cheat-desc">Вернуть спрятанное</span></div>
+      </div></div>
+      <div class="cheat-card"><div class="cheat-head">🔍 Диагностика</div><div class="cheat-list">
+        <div class="cheat-row"><span class="cheat-cmd">git remote -v</span><span class="cheat-desc">Адрес remote</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">git branch -a</span><span class="cheat-desc">Все ветки</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">git diff</span><span class="cheat-desc">Изменения в файлах</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">git log --graph</span><span class="cheat-desc">Граф истории</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">git show HEAD</span><span class="cheat-desc">Последний коммит</span></div>
+      </div></div>
+    </div>
+    <div class="tip"><div class="tip-icon">💡</div><div class="tip-body"><div class="tip-label">Главное правило</div><div class="tip-text">Начинай день с <code>git pull</code>, заканчивай с <code>git push</code>. Коммить часто — это твоя история изменений.</div></div></div>
+  </section>
+
+</div><!-- /container RU -->
+</div><!-- /lang-ru -->
+<!-- ═══════════════════════════════════════════
+     УКРАЇНСЬКА
+═══════════════════════════════════════════ -->
+<div class="lang-content" id="lang-ua">
+
+<section class="hero">
+  <div class="hero-grid container">
+    <div>
+      <div class="hero-eyebrow">Документація · Git &amp; GitHub · Vercel</div>
+      <h1 class="hero-title">Повний гайд<br/><em>для новачка</em></h1>
+      <p class="hero-desc">Покрокові інструкції: від першого <code>git init</code> до автоматичного деплою на Vercel. Кожна команда пояснена простими словами.</p>
+    </div>
+    <div class="hero-badge"><div class="hero-badge-num">6</div><div class="hero-badge-label">розділів</div></div>
+  </div>
+</section>
+
+<nav class="toc-strip">
+  <a class="toc-link" href="#ua-s1"><span class="toc-num">1</span> Перший пуш</a>
+  <a class="toc-link" href="#ua-s2"><span class="toc-num">2</span> Зміни</a>
+  <a class="toc-link" href="#ua-s3"><span class="toc-num">3</span> Вже підключено</a>
+  <a class="toc-link" href="#ua-s4"><span class="toc-num">4</span> Гілки</a>
+  <a class="toc-link" href="#ua-s5"><span class="toc-num">5</span> Vercel</a>
+  <a class="toc-link" href="#ua-s6"><span class="toc-num">6</span> Шпаргалка</a>
+</nav>
+
+<div class="container">
+
+  <section class="section" id="ua-s1">
+    <div class="sec-head">
+      <div class="sec-num">01</div>
+      <div>
+        <div class="sec-label">Початок роботи</div>
+        <h2 class="sec-title">Первинна ініціалізація проєкту на GitHub</h2>
+        <p class="sec-desc">Ти написав код локально. Тепер треба створити репозиторій на GitHub і відправити туди файли — це робиться один раз.</p>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step-card"><div class="step-n">1</div><div class="step-body"><div class="step-title">Створи репозиторій на GitHub</div><div class="step-desc">Зайди на <a href="https://github.com" target="_blank">github.com</a> → кнопка <strong>"New"</strong> → заповни назву (наприклад: <code>marketing-ultimate</code>). Обери Public або Private. ❌ <strong>НЕ став галочку "Add README"</strong> — файли вже є локально, це створить конфлікт. Натисни "Create repository" і скопіюй URL.</div></div></div>
+      <div class="step-card"><div class="step-n">2</div><div class="step-body"><div class="step-title">Відкрий термінал у VS Code</div><div class="step-desc">Натисни <code>Ctrl + ~</code> або <code>View → Terminal</code>. Переконайся, що ти в папці проєкту. Якщо ні — напиши <code>cd шлях/до/проєкту</code></div></div></div>
+      <div class="step-card"><div class="step-n">3</div><div class="step-body"><div class="step-title">Виконай 6 команд по порядку</div><div class="step-desc">Кожна команда робить одну конкретну дію. Вводь строго по порядку — дивись блок коду нижче.</div></div></div>
+    </div>
+    <div class="codebox">
+      <div class="codebox-bar"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><span class="codebox-title">Термінал VS Code — перший пуш</span></div>
+      <pre><span class="cm"># КРОК 1 — Ініціалізуємо git у папці проєкту</span>
+<span class="cm"># Створює приховану папку .git — git починає стежити за файлами</span>
+<span class="kw">git</span> init
+
+<span class="cm"># КРОК 2 — Додаємо ВСІ файли в "чергу на відправку"</span>
+<span class="cm"># Крапка (.) означає "всі файли в поточній папці"</span>
+<span class="kw">git</span> add <span class="nm">.</span>
+
+<span class="cm"># КРОК 3 — Робимо знімок (коміт) з описом</span>
+<span class="kw">git</span> commit <span class="nm">-m</span> <span class="st">"feat: initial commit"</span>
+
+<span class="cm"># КРОК 4 — Перейменовуємо гілку в "main" (стандарт GitHub)</span>
+<span class="kw">git</span> branch <span class="nm">-M</span> main
+
+<span class="cm"># КРОК 5 — Кажемо git КУДИ відправляти файли</span>
+<span class="kw">git</span> remote add origin https://github.com/юзер/репо.git
+
+<span class="cm"># КРОК 6 — Відправляємо на GitHub!</span>
+<span class="kw">git</span> push <span class="nm">-u</span> origin main</pre>
+    </div>
+    <div class="tip"><div class="tip-icon">✅</div><div class="tip-body"><div class="tip-label">Готово!</div><div class="tip-text">Онови сторінку на GitHub — з'являться всі твої файли. Прапор <code>-u</code> запам'ятав адресу, наступного разу просто <code>git push</code>.</div></div></div>
+  </section>
+
+  <section class="section" id="ua-s2">
+    <div class="sec-head">
+      <div class="sec-num">02</div>
+      <div>
+        <div class="sec-label">Щоденна робота</div>
+        <h2 class="sec-title">Внесення змін і пуш на GitHub</h2>
+        <p class="sec-desc">Це твій головний робочий цикл. Повторюй щоразу коли щось змінюєш у коді.</p>
+      </div>
+    </div>
+    <div class="cycle">
+      <div class="cycle-item"><div class="cycle-dot">✏️</div><div class="cycle-label">Змінив код</div></div>
+      <div class="cycle-arrow">→</div>
+      <div class="cycle-item"><div class="cycle-dot">📋</div><div class="cycle-label">git add</div></div>
+      <div class="cycle-arrow">→</div>
+      <div class="cycle-item"><div class="cycle-dot">📸</div><div class="cycle-label">git commit</div></div>
+      <div class="cycle-arrow">→</div>
+      <div class="cycle-item"><div class="cycle-dot">🚀</div><div class="cycle-label">git push</div></div>
+      <div class="cycle-arrow">→</div>
+      <div class="cycle-item"><div class="cycle-dot">✅</div><div class="cycle-label">GitHub</div></div>
+    </div>
+    <div class="codebox">
+      <div class="codebox-bar"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><span class="codebox-title">Стандартний цикл: змінив → запушив</span></div>
+      <pre><span class="kw">git</span> status
+<span class="kw">git</span> add <span class="nm">.</span>
+<span class="kw">git</span> commit <span class="nm">-m</span> <span class="st">"fix: виправлено мобільне меню"</span>
+<span class="kw">git</span> push</pre>
+    </div>
+    <div class="table-wrap"><table>
+      <tr><th>Префікс</th><th>Коли використовувати</th><th>Приклад</th></tr>
+      <tr><td><code>feat:</code></td><td>Додав нове</td><td><code>feat: темна тема</code></td></tr>
+      <tr><td><code>fix:</code></td><td>Виправив баг</td><td><code>fix: меню на iOS</code></td></tr>
+      <tr><td><code>style:</code></td><td>Змінив CSS</td><td><code>style: кольори шапки</code></td></tr>
+      <tr><td><code>refactor:</code></td><td>Переписав код</td><td><code>refactor: компоненти</code></td></tr>
+      <tr><td><code>docs:</code></td><td>Документація</td><td><code>docs: README</code></td></tr>
+      <tr><td><code>chore:</code></td><td>Залежності</td><td><code>chore: vite 5.0</code></td></tr>
+    </table></div>
+  </section>
+
+  <section class="section" id="ua-s3">
+    <div class="sec-head">
+      <div class="sec-num">03</div>
+      <div>
+        <div class="sec-label">Продовження роботи</div>
+        <h2 class="sec-title">Репозиторій вже підключено</h2>
+        <p class="sec-desc">Якщо ти вже робив <code>git remote add origin...</code> раніше — використовуй скорочений цикл.</p>
+      </div>
+    </div>
+    <div class="codebox">
+      <div class="codebox-bar"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><span class="codebox-title">Коли репо вже на GitHub</span></div>
+      <pre><span class="kw">git</span> remote <span class="nm">-v</span>   <span class="cm"># перевір що remote налаштовано</span>
+<span class="kw">git</span> pull         <span class="cm"># ЗАВЖДИ починай день з цього!</span>
+
+<span class="cm"># ...вноси зміни в код...</span>
+
+<span class="kw">git</span> add <span class="nm">.</span>
+<span class="kw">git</span> commit <span class="nm">-m</span> <span class="st">"fix: опис"</span>
+<span class="kw">git</span> push</pre>
+    </div>
+    <div class="tip warn"><div class="tip-icon">⚠️</div><div class="tip-body"><div class="tip-label">Важливо</div><div class="tip-text">Завжди роби <code>git pull</code> перед початком роботи. Якщо пропустити — при <code>git push</code> можуть з'явитись конфлікти.</div></div></div>
+  </section>
+
+  <section class="section" id="ua-s4">
+    <div class="sec-head">
+      <div class="sec-num">04</div>
+      <div>
+        <div class="sec-label">Просунутий рівень</div>
+        <h2 class="sec-title">Робота з гілками — повний гайд</h2>
+        <p class="sec-desc">Гілки — паралельні версії коду. Працюєш над фічею у своїй гілці, не ламаючи робочий проєкт.</p>
+      </div>
+    </div>
+    <div class="branch-diagram">
+<span class="mb">main</span>   <span class="dim">●──────────────────────────────●</span>  <span class="mb">production</span>
+        <span class="dim">│                         ↑ merge</span>
+<span class="db">develop</span> <span class="dim">●──────────●──────────●</span>      <span class="db">розробка</span>
+               <span class="dim">│        ↑ merge</span>
+<span class="fb">feature/nav</span>   <span class="dim">●────────●</span>             <span class="fb">нова фіча</span>
+        <span class="xb">fix/bug</span> <span class="dim">●────●</span>                    <span class="xb">виправлення</span>
+    </div>
+    <div class="codebox">
+      <div class="codebox-bar"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><span class="codebox-title">Повний цикл роботи з гілкою</span></div>
+      <pre><span class="kw">git</span> checkout main
+<span class="kw">git</span> pull
+<span class="kw">git</span> checkout <span class="nm">-b</span> feature/mobile-menu
+
+<span class="kw">git</span> add <span class="nm">.</span>
+<span class="kw">git</span> commit <span class="nm">-m</span> <span class="st">"feat: мобільне меню"</span>
+<span class="kw">git</span> push <span class="nm">-u</span> origin feature/mobile-menu
+
+<span class="cm"># Злити в main</span>
+<span class="kw">git</span> checkout main
+<span class="kw">git</span> merge feature/mobile-menu
+<span class="kw">git</span> push
+
+<span class="cm"># Видалити гілку після мерджу</span>
+<span class="kw">git</span> branch <span class="nm">-d</span> feature/mobile-menu
+<span class="kw">git</span> push origin <span class="nm">--delete</span> feature/mobile-menu</pre>
+    </div>
+  </section>
+
+  <section class="section" id="ua-s5">
+    <div class="sec-head">
+      <div class="sec-num">05</div>
+      <div>
+        <div class="sec-label">Деплой</div>
+        <h2 class="sec-title">Підключення до Vercel</h2>
+        <p class="sec-desc">Vercel автоматично деплоїть сайт при кожному пуші в main.</p>
+      </div>
+    </div>
+    <div class="vercel-steps">
+      <div class="v-step"><div class="v-step-num">1</div><div class="v-step-title">Зайди на Vercel</div><div class="v-step-desc"><a href="https://vercel.com" target="_blank">vercel.com</a> → "Add New Project"</div></div>
+      <div class="v-step"><div class="v-step-num">2</div><div class="v-step-title">Імпортуй репо</div><div class="v-step-desc">"Import Git Repository" → обери свій репозиторій</div></div>
+      <div class="v-step"><div class="v-step-num">3</div><div class="v-step-title">Налаштуй збірку</div><div class="v-step-desc">Framework: <strong>Vite</strong><br/>Build: <code>node node_modules/vite/bin/vite.js build</code><br/>Output: <code>dist</code></div></div>
+      <div class="v-step"><div class="v-step-num">4</div><div class="v-step-title">Deploy!</div><div class="v-step-desc">Через ~1 хв сайт буде доступний за посиланням</div></div>
+    </div>
+  </section>
+
+  <section class="section" id="ua-s6">
+    <div class="sec-head">
+      <div class="sec-num">06</div>
+      <div>
+        <div class="sec-label">Швидкий доступ</div>
+        <h2 class="sec-title">Шпаргалка всіх команд</h2>
+      </div>
+    </div>
+    <div class="cheat-grid">
+      <div class="cheat-card"><div class="cheat-head">📦 Базові</div><div class="cheat-list">
+        <div class="cheat-row"><span class="cheat-cmd">git status</span><span class="cheat-desc">Що змінилось</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">git add .</span><span class="cheat-desc">Додати все</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">git commit -m</span><span class="cheat-desc">Зберегти знімок</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">git push</span><span class="cheat-desc">Відправити на GitHub</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">git pull</span><span class="cheat-desc">Отримати з GitHub</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">git log --oneline</span><span class="cheat-desc">Історія комітів</span></div>
+      </div></div>
+      <div class="cheat-card"><div class="cheat-head">🌿 Гілки</div><div class="cheat-list">
+        <div class="cheat-row"><span class="cheat-cmd">git branch</span><span class="cheat-desc">Список гілок</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">git checkout -b</span><span class="cheat-desc">Створити і переключитись</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">git checkout</span><span class="cheat-desc">Переключитись</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">git merge</span><span class="cheat-desc">Злити гілку</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">git branch -d</span><span class="cheat-desc">Видалити локально</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">git rebase main</span><span class="cheat-desc">Оновити від main</span></div>
+      </div></div>
+      <div class="cheat-card"><div class="cheat-head">↩️ Скасування</div><div class="cheat-list">
+        <div class="cheat-row"><span class="cheat-cmd">git restore файл</span><span class="cheat-desc">Скасувати (до add)</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">git restore --staged</span><span class="cheat-desc">Прибрати з черги</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">git revert HEAD</span><span class="cheat-desc">Скасувати коміт</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">git stash</span><span class="cheat-desc">Сховати зміни</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">git stash pop</span><span class="cheat-desc">Повернути сховане</span></div>
+      </div></div>
+      <div class="cheat-card"><div class="cheat-head">🔍 Діагностика</div><div class="cheat-list">
+        <div class="cheat-row"><span class="cheat-cmd">git remote -v</span><span class="cheat-desc">Адреса remote</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">git branch -a</span><span class="cheat-desc">Всі гілки</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">git diff</span><span class="cheat-desc">Зміни у файлах</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">git log --graph</span><span class="cheat-desc">Граф історії</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">git show HEAD</span><span class="cheat-desc">Останній коміт</span></div>
+      </div></div>
+    </div>
+    <div class="tip"><div class="tip-icon">💡</div><div class="tip-body"><div class="tip-label">Головне правило</div><div class="tip-text">Починай день з <code>git pull</code>, закінчуй з <code>git push</code>. Комить часто — це твоя історія змін.</div></div></div>
+  </section>
+
+</div>
+</div><!-- /lang-ua -->
+<!-- ═══════════════════════════════════════════
+     ENGLISH
+═══════════════════════════════════════════ -->
+<div class="lang-content" id="lang-en">
+
+<section class="hero">
+  <div class="hero-grid container">
+    <div>
+      <div class="hero-eyebrow">Documentation · Git &amp; GitHub · Vercel</div>
+      <h1 class="hero-title">Complete Guide<br/><em>for Beginners</em></h1>
+      <p class="hero-desc">Step-by-step instructions: from your first <code>git init</code> to automatic deployment on Vercel. Every command explained in plain language.</p>
+    </div>
+    <div class="hero-badge"><div class="hero-badge-num">6</div><div class="hero-badge-label">sections</div></div>
+  </div>
+</section>
+
+<nav class="toc-strip">
+  <a class="toc-link" href="#en-s1"><span class="toc-num">1</span> First Push</a>
+  <a class="toc-link" href="#en-s2"><span class="toc-num">2</span> Changes</a>
+  <a class="toc-link" href="#en-s3"><span class="toc-num">3</span> Already Connected</a>
+  <a class="toc-link" href="#en-s4"><span class="toc-num">4</span> Branches</a>
+  <a class="toc-link" href="#en-s5"><span class="toc-num">5</span> Vercel</a>
+  <a class="toc-link" href="#en-s6"><span class="toc-num">6</span> Cheatsheet</a>
+</nav>
+
+<div class="container">
+
+  <section class="section" id="en-s1">
+    <div class="sec-head">
+      <div class="sec-num">01</div>
+      <div>
+        <div class="sec-label">Getting Started</div>
+        <h2 class="sec-title">Initial Project Setup on GitHub</h2>
+        <p class="sec-desc">You wrote code locally. Now you need to create a GitHub repository and push your files — this is done once.</p>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step-card"><div class="step-n">1</div><div class="step-body"><div class="step-title">Create a repository on GitHub</div><div class="step-desc">Go to <a href="https://github.com" target="_blank">github.com</a> → click <strong>"New"</strong> → fill in the name (e.g. <code>marketing-ultimate</code>). Choose Public or Private. ❌ <strong>Do NOT check "Add README"</strong> — files already exist locally, this will cause a conflict. Click "Create repository" and copy the URL.</div></div></div>
+      <div class="step-card"><div class="step-n">2</div><div class="step-body"><div class="step-title">Open the terminal in VS Code</div><div class="step-desc">Press <code>Ctrl + ~</code> (backtick) or go to <code>View → Terminal</code>. Make sure you're in the project folder. If not — type <code>cd path/to/project</code></div></div></div>
+      <div class="step-card"><div class="step-n">3</div><div class="step-body"><div class="step-title">Run 6 commands in order</div><div class="step-desc">Each command does one specific thing. Run them strictly in order — see the code block below.</div></div></div>
+    </div>
+    <div class="codebox">
+      <div class="codebox-bar"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><span class="codebox-title">VS Code Terminal — first push</span></div>
+      <pre><span class="cm"># STEP 1 — Initialize git in the project folder</span>
+<span class="cm"># Creates a hidden .git folder — git starts tracking files</span>
+<span class="kw">git</span> init
+
+<span class="cm"># STEP 2 — Add ALL files to the "send queue"</span>
+<span class="cm"># Dot (.) means "all files in the current folder"</span>
+<span class="kw">git</span> add <span class="nm">.</span>
+
+<span class="cm"># STEP 3 — Create a snapshot (commit) with a description</span>
+<span class="kw">git</span> commit <span class="nm">-m</span> <span class="st">"feat: initial commit"</span>
+
+<span class="cm"># STEP 4 — Rename the branch to "main" (GitHub standard)</span>
+<span class="kw">git</span> branch <span class="nm">-M</span> main
+
+<span class="cm"># STEP 5 — Tell git WHERE to send files</span>
+<span class="kw">git</span> remote add origin https://github.com/your-user/repo-name.git
+
+<span class="cm"># STEP 6 — Push to GitHub!</span>
+<span class="kw">git</span> push <span class="nm">-u</span> origin main</pre>
+    </div>
+    <div class="tip"><div class="tip-icon">✅</div><div class="tip-body"><div class="tip-label">Done!</div><div class="tip-text">Refresh the GitHub page — all your files will appear. The <code>-u</code> flag saved the address, next time just use <code>git push</code>.</div></div></div>
+  </section>
+
+  <section class="section" id="en-s2">
+    <div class="sec-head">
+      <div class="sec-num">02</div>
+      <div>
+        <div class="sec-label">Daily Work</div>
+        <h2 class="sec-title">Making Changes and Pushing to GitHub</h2>
+        <p class="sec-desc">This is your main workflow. Repeat it every time you change something in the code.</p>
+      </div>
+    </div>
+    <div class="cycle">
+      <div class="cycle-item"><div class="cycle-dot">✏️</div><div class="cycle-label">Edit code</div></div>
+      <div class="cycle-arrow">→</div>
+      <div class="cycle-item"><div class="cycle-dot">📋</div><div class="cycle-label">git add</div></div>
+      <div class="cycle-arrow">→</div>
+      <div class="cycle-item"><div class="cycle-dot">📸</div><div class="cycle-label">git commit</div></div>
+      <div class="cycle-arrow">→</div>
+      <div class="cycle-item"><div class="cycle-dot">🚀</div><div class="cycle-label">git push</div></div>
+      <div class="cycle-arrow">→</div>
+      <div class="cycle-item"><div class="cycle-dot">✅</div><div class="cycle-label">GitHub</div></div>
+    </div>
+    <div class="codebox">
+      <div class="codebox-bar"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><span class="codebox-title">Standard cycle: edit → push</span></div>
+      <pre><span class="kw">git</span> status
+<span class="kw">git</span> add <span class="nm">.</span>
+<span class="kw">git</span> commit <span class="nm">-m</span> <span class="st">"fix: mobile menu fixed"</span>
+<span class="kw">git</span> push</pre>
+    </div>
+    <div class="table-wrap"><table>
+      <tr><th>Prefix</th><th>When to use</th><th>Example</th></tr>
+      <tr><td><code>feat:</code></td><td>Added something new</td><td><code>feat: dark theme</code></td></tr>
+      <tr><td><code>fix:</code></td><td>Fixed a bug</td><td><code>fix: menu on iOS</code></td></tr>
+      <tr><td><code>style:</code></td><td>CSS changes</td><td><code>style: header colors</code></td></tr>
+      <tr><td><code>refactor:</code></td><td>Rewrote code</td><td><code>refactor: components</code></td></tr>
+      <tr><td><code>docs:</code></td><td>Documentation</td><td><code>docs: README</code></td></tr>
+      <tr><td><code>chore:</code></td><td>Dependencies</td><td><code>chore: vite 5.0</code></td></tr>
+    </table></div>
+    <div class="tip"><div class="tip-icon">💡</div><div class="tip-body"><div class="tip-label">Tip</div><div class="tip-text">Commit often — after each completed change. It's your history, you can always roll back to any point in time.</div></div></div>
+  </section>
+
+  <section class="section" id="en-s3">
+    <div class="sec-head">
+      <div class="sec-num">03</div>
+      <div>
+        <div class="sec-label">Continuing Work</div>
+        <h2 class="sec-title">Repository Already Connected</h2>
+        <p class="sec-desc">If you already ran <code>git remote add origin...</code> before — use the short cycle.</p>
+      </div>
+    </div>
+    <div class="codebox">
+      <div class="codebox-bar"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><span class="codebox-title">When repo is already on GitHub</span></div>
+      <pre><span class="kw">git</span> remote <span class="nm">-v</span>   <span class="cm"># check remote is configured</span>
+<span class="kw">git</span> pull         <span class="cm"># ALWAYS start your day with this!</span>
+
+<span class="cm"># ...make changes to code...</span>
+
+<span class="kw">git</span> add <span class="nm">.</span>
+<span class="kw">git</span> commit <span class="nm">-m</span> <span class="st">"fix: description"</span>
+<span class="kw">git</span> push</pre>
+    </div>
+    <div class="tip warn"><div class="tip-icon">⚠️</div><div class="tip-body"><div class="tip-label">Important</div><div class="tip-text">Always run <code>git pull</code> before starting work. If you skip it — <code>git push</code> may result in merge conflicts.</div></div></div>
+  </section>
+
+  <section class="section" id="en-s4">
+    <div class="sec-head">
+      <div class="sec-num">04</div>
+      <div>
+        <div class="sec-label">Advanced Level</div>
+        <h2 class="sec-title">Working with Branches — Full Guide</h2>
+        <p class="sec-desc">Branches are parallel versions of code. Work on a feature in your own branch without breaking the working project.</p>
+      </div>
+    </div>
+    <div class="branch-diagram">
+<span class="mb">main</span>   <span class="dim">●──────────────────────────────●</span>  <span class="mb">production</span>
+        <span class="dim">│                         ↑ merge</span>
+<span class="db">develop</span> <span class="dim">●──────────●──────────●</span>      <span class="db">development</span>
+               <span class="dim">│        ↑ merge</span>
+<span class="fb">feature/nav</span>   <span class="dim">●────────●</span>             <span class="fb">new feature</span>
+        <span class="xb">fix/bug</span> <span class="dim">●────●</span>                    <span class="xb">bug fix</span>
+    </div>
+    <div class="codebox">
+      <div class="codebox-bar"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><span class="codebox-title">Full branch workflow</span></div>
+      <pre><span class="kw">git</span> checkout main
+<span class="kw">git</span> pull
+<span class="kw">git</span> checkout <span class="nm">-b</span> feature/mobile-menu
+
+<span class="kw">git</span> add <span class="nm">.</span>
+<span class="kw">git</span> commit <span class="nm">-m</span> <span class="st">"feat: mobile menu overlay"</span>
+<span class="kw">git</span> push <span class="nm">-u</span> origin feature/mobile-menu
+
+<span class="cm"># Merge into main</span>
+<span class="kw">git</span> checkout main
+<span class="kw">git</span> merge feature/mobile-menu
+<span class="kw">git</span> push
+
+<span class="cm"># Delete branch after merging</span>
+<span class="kw">git</span> branch <span class="nm">-d</span> feature/mobile-menu
+<span class="kw">git</span> push origin <span class="nm">--delete</span> feature/mobile-menu</pre>
+    </div>
+  </section>
+
+  <section class="section" id="en-s5">
+    <div class="sec-head">
+      <div class="sec-num">05</div>
+      <div>
+        <div class="sec-label">Deploy</div>
+        <h2 class="sec-title">Connecting to Vercel</h2>
+        <p class="sec-desc">Vercel automatically deploys your site on every push to main.</p>
+      </div>
+    </div>
+    <div class="vercel-steps">
+      <div class="v-step"><div class="v-step-num">1</div><div class="v-step-title">Go to Vercel</div><div class="v-step-desc"><a href="https://vercel.com" target="_blank">vercel.com</a> → "Add New Project"</div></div>
+      <div class="v-step"><div class="v-step-num">2</div><div class="v-step-title">Import repo</div><div class="v-step-desc">"Import Git Repository" → select your repository</div></div>
+      <div class="v-step"><div class="v-step-num">3</div><div class="v-step-title">Configure build</div><div class="v-step-desc">Framework: <strong>Vite</strong><br/>Build: <code>node node_modules/vite/bin/vite.js build</code><br/>Output: <code>dist</code></div></div>
+      <div class="v-step"><div class="v-step-num">4</div><div class="v-step-title">Deploy!</div><div class="v-step-desc">In ~1 min your site will be live at the provided URL</div></div>
+    </div>
+  </section>
+
+  <section class="section" id="en-s6">
+    <div class="sec-head">
+      <div class="sec-num">06</div>
+      <div>
+        <div class="sec-label">Quick Reference</div>
+        <h2 class="sec-title">Command Cheatsheet</h2>
+      </div>
+    </div>
+    <div class="cheat-grid">
+      <div class="cheat-card"><div class="cheat-head">📦 Basic</div><div class="cheat-list">
+        <div class="cheat-row"><span class="cheat-cmd">git status</span><span class="cheat-desc">What changed</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">git add .</span><span class="cheat-desc">Stage everything</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">git commit -m</span><span class="cheat-desc">Save a snapshot</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">git push</span><span class="cheat-desc">Send to GitHub</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">git pull</span><span class="cheat-desc">Get from GitHub</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">git log --oneline</span><span class="cheat-desc">Commit history</span></div>
+      </div></div>
+      <div class="cheat-card"><div class="cheat-head">🌿 Branches</div><div class="cheat-list">
+        <div class="cheat-row"><span class="cheat-cmd">git branch</span><span class="cheat-desc">List branches</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">git checkout -b</span><span class="cheat-desc">Create and switch</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">git checkout</span><span class="cheat-desc">Switch branch</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">git merge</span><span class="cheat-desc">Merge branch</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">git branch -d</span><span class="cheat-desc">Delete locally</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">git rebase main</span><span class="cheat-desc">Update from main</span></div>
+      </div></div>
+      <div class="cheat-card"><div class="cheat-head">↩️ Undo</div><div class="cheat-list">
+        <div class="cheat-row"><span class="cheat-cmd">git restore file</span><span class="cheat-desc">Discard changes</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">git restore --staged</span><span class="cheat-desc">Unstage file</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">git revert HEAD</span><span class="cheat-desc">Undo last commit</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">git stash</span><span class="cheat-desc">Stash changes</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">git stash pop</span><span class="cheat-desc">Restore stash</span></div>
+      </div></div>
+      <div class="cheat-card"><div class="cheat-head">🔍 Debug</div><div class="cheat-list">
+        <div class="cheat-row"><span class="cheat-cmd">git remote -v</span><span class="cheat-desc">Remote address</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">git branch -a</span><span class="cheat-desc">All branches</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">git diff</span><span class="cheat-desc">File changes</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">git log --graph</span><span class="cheat-desc">Branch graph</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">git show HEAD</span><span class="cheat-desc">Last commit detail</span></div>
+      </div></div>
+    </div>
+    <div class="tip"><div class="tip-icon">💡</div><div class="tip-body"><div class="tip-label">Golden Rule</div><div class="tip-text">Start your day with <code>git pull</code>, end it with <code>git push</code>. Commit often — it's your change history and safety net.</div></div></div>
+  </section>
+
+</div>
+</div><!-- /lang-en -->
+
+<footer class="footer"><strong>Git &amp; GitHub Guide</strong> · Marketing ULTIMATE · 🇺🇦</footer>
+
+<script>
+function setLang(lang) {
+  // Hide all
+  document.querySelectorAll('.lang-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+  // Show selected
+  document.getElementById('lang-' + lang).classList.add('active');
+  event.target.classList.add('active');
+  // Scroll to top
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+</script>
+</body>
+</html>
